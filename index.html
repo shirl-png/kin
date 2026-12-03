@@ -2,21 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tracing Faces</title>
+<title>Tracing as a method for making</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas>
 <div id="veil" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Sections"><div class="in"><span class="brand">Tracing Faces</span><a href="#top">Wall</a><a href="#try">Trace<i></i></a><a href="#friend">Friend<i></i></a><a href="#stranger">Stranger<i></i></a><a href="#questions">Questions</a><a href="#sound">Sound</a><a href="#ideas">Ideas</a></div><div class="bar" id="bar"></div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="lb" aria-label="Enlarged drawing"><div id="lbimg"></div><p class="note" id="lbcap"></p><div class="btns"><button class="b" id="lbp">Previous</button><button class="b" id="lbn">Next</button><button class="b" id="lbx">Close</button></div></dialog>
 <button class="b" id="eyes2" role="switch" aria-checked="false">Eyes closed. Tap to open</button>
-<main>
-<section>
+<main id="main">
+<section id="top">
   <p class="note" style="margin-top:36px">display + video record</p>
   <h1>Tracing<br>faces</h1>
-  <p class="lede">A group holds sheets of paper up to their own faces and draws what they feel underneath. The drawing is an act of attention.</p>
+  <p class="lede">example: hold up a sheet of paper to your face, have a friend trace over it and map out your facial features eyes closed, or eyes opened. .</p>
 
   <div class="wall" aria-label="Gallery wall of four traced faces and a screen">
     <div class="frames" id="frames"></div>
@@ -26,8 +30,8 @@
 </section>
 
 <section id="try">
-  <h2>Trace a face</h2>
-  <p>Hold the paper up. Draw the features you find, by feel or by sight. There is no correct likeness.</p>
+  <h2>your turn</h2>
+  <p>Hold the paper up. Draw the features you see or remember from memory with your eyes clossed.</p>
   <div class="tracer">
     <div>
       <div class="btns tools" id="tools" data-t="pencil" role="group" aria-label="Drawing tool">
@@ -42,6 +46,7 @@
         <button class="sw" data-c="#2e7d6b" aria-pressed="false" aria-label="Viridian"></button>
       </div>
       <p class="note tnote" id="tnote">Graphite. Light lines build into shade.</p>
+      <details class="keys"><summary>Keyboard shortcuts</summary><p>1 to 5 pick a tool. Z undoes. M mirrors. C starts a new sheet. Esc opens your eyes.</p></details>
       <div class="paper" id="paper">
         <video id="vid" playsinline muted></video>
         <canvas id="cv" aria-label="Drawing area"></canvas>
@@ -69,10 +74,10 @@
 
 <section id="friend">
   <h2>Trace a friend</h2>
-  <p>Upload a selfie of a friend, with their permission, and trace their face over it. Then switch on eyes closed and trace again by feel.</p>
+  <p>Upload a selfie of a friend, with their permission, and trace their face over it. Then switch on eyes closed and trace again by memory.</p>
   <p class="note">The photo stays in your browser. Nothing is uploaded.</p>
   <div class="btns">
-    <label class="b" for="selfie">Choose a selfie</label>
+    <label class="b" for="selfie">Choose a photo</label>
     <input id="selfie" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
     <button class="b" id="fundo">Undo</button>
     <button class="b" id="fclear">Clear my tracing</button>
@@ -81,13 +86,13 @@
   <div class="paper friend" id="fpaper">
     <img id="fimg" alt="Your friend's selfie" hidden>
     <canvas id="fcv" aria-label="Trace over the selfie here"></canvas>
-    <div class="hint note" id="fhint">choose a selfie to begin</div>
+    <div class="hint note" id="fhint">choose a photo to begin</div>
   </div>
 </section>
 
 <section id="stranger">
   <h2>Trace a stranger</h2>
-  <p>Get matched with someone who has just drawn their own face. Trace over their sheet, then ask what it was like.</p>
+  <p>Get matched with someone who has drawn their own face. Trace over their sheet, then hold a conversation on what it was like.</p>
   <p class="note">Prototype: the stranger is simulated. No one is contacted and nothing is sent.</p>
   <div class="btns"><button class="b" id="match">Find a stranger</button></div>
   <div class="meet" id="meet" hidden>
@@ -107,14 +112,14 @@
   </div>
 </section>
 
-<section>
+<section id="questions">
   <h2>Questions for the conversation</h2>
   <p>Ask these while drawing. The recording keeps only the voices.</p>
   <div class="prompt" id="prompt" aria-live="polite"></div>
   <div class="btns"><button class="b" id="next">Another question</button></div>
 </section>
 
-<section>
+<section id="sound">
   <h2>The sound</h2>
   <p>The video component is audio alone: the conversations, the pencil on paper. Add a recording to hear how it sits in the piece.</p>
   <div class="sound">
@@ -126,15 +131,7 @@
   </div>
 </section>
 
-<section>
-  <h2>Why draw each other</h2>
-  <div class="ideas">
-    <div><h3>Being recognized</h3><p>Finding someone’s face with your hand and your pencil says: I know you are there.</p></div>
-    <div><h3>Being perceived</h3><p>The person under the paper is looked at closely, without being asked to perform.</p></div>
-    <div><h3>Friendship as a way of life</h3><p>The exercise follows Foucault’s idea that friendship is a way of living, built through shared attention.</p></div>
-  </div>
-</section>
-<footer><p class="note">a participatory piece, shown as drawings and sound</p></footer>
+<a href="#ideas">Ideas</a>
 </main>
 
 <script src="script.js" defer></script>

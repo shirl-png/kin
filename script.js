@@ -105,7 +105,7 @@ addEventListener('resize',fsz);fsz();
 function eyes(on){
  document.body.classList.toggle('closed',on);
  eb.setAttribute('aria-checked',on);eb2.setAttribute('aria-checked',on);
- eb.textContent='Eyes closed: '+(on?'on':'off');
+ eb.textContent='Eyes closed: '+(on?'on':'off');toast(on?'Eyes closed. Press Esc to open':'Eyes open');
 }
 eb.onclick=function(){eyes(!document.body.classList.contains('closed'))};
 eb2.onclick=function(){eyes(false)};
@@ -119,7 +119,7 @@ var generic=['Hard to explain. It was quiet, and I liked that.','I kept wanting 
 var theirQs=['What did you notice about my nose?','Did you trace me the way you would trace a friend?'];
 function say(t,c){var d=document.createElement('div');d.className='msg '+c;d.textContent=t;lg.appendChild(d);lg.scrollTop=lg.scrollHeight;return d}
 function ask(t){
- t=t.trim();if(!t)return;say(t,'me');
+ t=t.trim();if(!t)return;done('stranger');say(t,'me');
  var ty=say('typing…','them typing'),l=t.toLowerCase(),r=null;
  canned.forEach(function(c){if(!r&&l.indexOf(c[0])>-1)r=c[1]});
  if(!r)r=generic[asked%generic.length];
@@ -157,6 +157,44 @@ mbtn.onclick=function(){
  },1500);
 };
 
+/* navigation, reveal, toast, lightbox, shortcuts */
+document.documentElement.classList.add('js');
+var tt;
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1800)}
+function done(id){var a=document.querySelector('#links a[href="#'+id+'"],nav a[href="#'+id+'"]');if(a)a.dataset.done='1'}
+cv.addEventListener('pointerdown',function(){done('try')});
+fcv.addEventListener('pointerdown',function(){done('friend')});
+var secs=[].slice.call(document.querySelectorAll('main section')),navs=document.querySelectorAll('nav a');
+secs.forEach(function(s){s.classList.add('rv')});
+if('IntersectionObserver' in window){
+ var rvo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rvo.unobserve(en.target)}})},{threshold:.06});
+ secs.forEach(function(s){rvo.observe(s)});
+ var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)[].forEach.call(navs,function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+ secs.forEach(function(s){if(s.id)spy.observe(s)});
+}else secs.forEach(function(s){s.classList.add('in')});
+var bar=document.getElementById('bar');
+addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
+
+var lb=document.getElementById('lb'),li=0;
+function lbShow(i){var c=fr.children;li=(i+c.length)%c.length;var f=c[li];document.getElementById('lbimg').innerHTML=f.querySelector('svg,img').outerHTML;document.getElementById('lbcap').textContent=(f.querySelector('.tag')||{}).textContent||''}
+fr.addEventListener('click',function(e){var f=e.target.closest('.frame');if(!f)return;lbShow([].indexOf.call(fr.children,f));if(!lb.open)lb.showModal()});
+document.getElementById('lbp').onclick=function(){lbShow(li-1)};
+document.getElementById('lbn').onclick=function(){lbShow(li+1)};
+document.getElementById('lbx').onclick=function(){lb.close()};
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1)});
+
+addEventListener('keydown',function(e){
+ var tg=e.target.tagName;
+ if(tg==='INPUT'||tg==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey||lb.open)return;
+ var r=paper.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ var k=e.key.toLowerCase(),i='12345'.indexOf(k);
+ if(k.length===1&&i>-1){tbs[i].click();toast(tbs[i].textContent)}
+ else if(k==='z')document.getElementById('undo').click();
+ else if(k==='m')mb.click();
+ else if(k==='c')document.getElementById('clear').click();
+});
+
 /* tools */
 var tl=document.getElementById('tools'),tn=document.getElementById('tnote'),tbs=tl.querySelectorAll('[data-tool]'),sws=tl.querySelectorAll('.sw');
 var notes={pencil:'Graphite. Light lines build into shade.',charcoal:'Crumbly and soft. Go slowly for dark.',paint:'Wet bristles. Slow strokes go thick.',pen:'Ink. Fast strokes thin out.',eraser:'Lifts whatever is beneath it.'};
@@ -165,16 +203,16 @@ var notes={pencil:'Graphite. Light lines build into shade.',charcoal:'Crumbly an
 
 /* mirror + add to wall */
 var mb=document.getElementById('mir');
-mb.onclick=function(){mirror=!mirror;mb.setAttribute('aria-pressed',mirror);draw()};
+mb.onclick=function(){mirror=!mirror;mb.setAttribute('aria-pressed',mirror);draw();toast(mirror?'Mirror on':'Mirror off')};
 var wall=document.querySelector('.wall');
 document.getElementById('add').onclick=function(){
- if(!strokes.length)return;
+ if(!strokes.length){toast('Draw something first');return}
  var t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;
  var x=t.getContext('2d');x.fillStyle=css('--paper');x.fillRect(0,0,t.width,t.height);x.drawImage(cv,0,0);
  var b=document.createElement('button');b.className='frame';b.setAttribute('aria-label','Your traced face');
  b.innerHTML='<img alt="Your drawing" src="'+t.toDataURL('image/png')+'"><span class="tag">Yours, added just now.</span>';
  b.onclick=function(){cap.textContent='Your face, traced by you.'};
- fr.appendChild(b);cap.textContent='Added to the wall.';
+ fr.appendChild(b);cap.textContent='Added to the wall.';toast('Added to the wall');
  strokes=[];draw();hint.style.display='';
  wall.scrollIntoView({behavior:'smooth',block:'center'});
 };
