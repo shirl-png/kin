@@ -86,6 +86,77 @@ var aud=document.getElementById('aud');
 document.getElementById('file').onchange=function(e){var f=e.target.files[0];if(!f)return;aud.src=URL.createObjectURL(f);aud.hidden=false;aud.play().catch(function(){})};
 aud.onplay=function(){bars.classList.add('live')};aud.onpause=aud.onended=function(){bars.classList.remove('live')};
 
+/* friend selfie + eyes closed */
+var fp=document.getElementById('fpaper'),fcv=document.getElementById('fcv'),fcx=fcv.getContext('2d'),fs=[],fcur=null,fimg=document.getElementById('fimg'),fh=document.getElementById('fhint'),eb=document.getElementById('eyes'),eb2=document.getElementById('eyes2');
+function fdraw(){
+ fcx.setTransform(dpr,0,0,dpr,0,0);fcx.clearRect(0,0,fcv.width,fcv.height);
+ fcx.strokeStyle=css('--blue');fcx.lineWidth=2.6;fcx.lineCap=fcx.lineJoin='round';
+ fs.forEach(function(s){fcx.beginPath();s.forEach(function(p,i){i?fcx.lineTo(p[0],p[1]):fcx.moveTo(p[0],p[1])});fcx.stroke()});
+}
+function fsz(){var r=fp.getBoundingClientRect();fcv.width=r.width*dpr;fcv.height=r.height*dpr;fdraw()}
+function fpos(e){var r=fcv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+fcv.addEventListener('pointerdown',function(e){fcv.setPointerCapture(e.pointerId);fcur=[fpos(e)];fs.push(fcur);fh.style.display='none';fdraw()});
+fcv.addEventListener('pointermove',function(e){if(fcur){fcur.push(fpos(e));fdraw()}});
+['pointerup','pointercancel'].forEach(function(n){fcv.addEventListener(n,function(){fcur=null})});
+document.getElementById('fundo').onclick=function(){fs.pop();fdraw()};
+document.getElementById('fclear').onclick=function(){fs=[];fdraw()};
+document.getElementById('selfie').onchange=function(e){var f=e.target.files[0];if(!f)return;fimg.src=URL.createObjectURL(f);fimg.hidden=false;fh.style.display='none'};
+addEventListener('resize',fsz);fsz();
+function eyes(on){
+ document.body.classList.toggle('closed',on);
+ eb.setAttribute('aria-checked',on);eb2.setAttribute('aria-checked',on);
+ eb.textContent='Eyes closed: '+(on?'on':'off');
+}
+eb.onclick=function(){eyes(!document.body.classList.contains('closed'))};
+eb2.onclick=function(){eyes(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape')eyes(false)});
+
+/* stranger prototype (simulated) */
+var mt=document.getElementById('meet'),mbtn=document.getElementById('match'),lg=document.getElementById('log'),chips=document.getElementById('chips'),tp=document.getElementById('tpaper'),tcv=document.getElementById('tcv'),tcx=tcv.getContext('2d'),ts=[],tcur=null,asked=0,msgIn=document.getElementById('msg');
+var names=['Marisol','Theo','Anh','Dara','Jun','Noor'];
+var canned=[['feel','It felt strange at first, then calming. I stopped worrying about getting it right.'],['recogn','When you traced my forehead I thought: oh, that is how I hold my face.'],['leave out','I skipped my mouth. It felt like too much to look at.'],['friend','Friends who notice small things make me feel known. This felt like that.'],['perceiv','Being drawn slowly felt gentler than being photographed.'],['touch','Drawing by touch made me slow down. My hand knew things my eyes did not.']];
+var generic=['Hard to explain. It was quiet, and I liked that.','I kept wanting to look at the sheet, but I tried to just feel.','It made me curious about you too.'];
+var theirQs=['What did you notice about my nose?','Did you trace me the way you would trace a friend?'];
+function say(t,c){var d=document.createElement('div');d.className='msg '+c;d.textContent=t;lg.appendChild(d);lg.scrollTop=lg.scrollHeight;return d}
+function ask(t){
+ t=t.trim();if(!t)return;say(t,'me');
+ var ty=say('typing…','them typing'),l=t.toLowerCase(),r=null;
+ canned.forEach(function(c){if(!r&&l.indexOf(c[0])>-1)r=c[1]});
+ if(!r)r=generic[asked%generic.length];
+ asked++;
+ setTimeout(function(){
+  ty.className='msg them';ty.textContent=r;
+  if(asked===2||asked===4)setTimeout(function(){say(theirQs[asked/2-1],'them')},900);
+ },1100+Math.random()*900);
+}
+function tdraw(){
+ tcx.setTransform(dpr,0,0,dpr,0,0);tcx.clearRect(0,0,tcv.width,tcv.height);
+ tcx.strokeStyle=css('--blue');tcx.lineWidth=2.4;tcx.lineCap=tcx.lineJoin='round';
+ ts.forEach(function(s){tcx.beginPath();s.forEach(function(p,i){i?tcx.lineTo(p[0],p[1]):tcx.moveTo(p[0],p[1])});tcx.stroke()});
+}
+function tsz2(){var r=tp.getBoundingClientRect();tcv.width=r.width*dpr;tcv.height=r.height*dpr;tdraw()}
+function tpos(e){var r=tcv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+tcv.addEventListener('pointerdown',function(e){tcv.setPointerCapture(e.pointerId);tcur=[tpos(e)];ts.push(tcur);tdraw()});
+tcv.addEventListener('pointermove',function(e){if(tcur){tcur.push(tpos(e));tdraw()}});
+['pointerup','pointercancel'].forEach(function(n){tcv.addEventListener(n,function(){tcur=null})});
+document.getElementById('tclear').onclick=function(){ts=[];tdraw()};
+addEventListener('resize',function(){if(!mt.hidden)tsz2()});
+document.getElementById('send').onclick=function(){ask(msgIn.value);msgIn.value=''};
+msgIn.addEventListener('keydown',function(e){if(e.key==='Enter'){ask(msgIn.value);msgIn.value=''}});
+mbtn.onclick=function(){
+ mbtn.disabled=true;mbtn.textContent='Finding someone with a sheet up…';
+ setTimeout(function(){
+  var n=Math.floor(Math.random()*faces.length),nm=names[Math.floor(Math.random()*names.length)];
+  document.getElementById('tpath').setAttribute('d',faces[n][0]);
+  document.getElementById('who').textContent=nm+' just finished their sheet. Trace over it.';
+  lg.innerHTML='';asked=0;ts=[];
+  say('Hi, I’m '+nm+'. Ask me anything about drawing.','them');
+  chips.innerHTML='';
+  qs.slice(0,4).forEach(function(q){var b=document.createElement('button');b.className='b';b.textContent=q;b.onclick=function(){ask(q)};chips.appendChild(b)});
+  mt.hidden=false;tsz2();mbtn.disabled=false;mbtn.textContent='Find another stranger';
+ },1500);
+};
+
 /* tools */
 var tl=document.getElementById('tools'),tn=document.getElementById('tnote'),tbs=tl.querySelectorAll('[data-tool]'),sws=tl.querySelectorAll('.sw');
 var notes={pencil:'Graphite. Light lines build into shade.',charcoal:'Crumbly and soft. Go slowly for dark.',paint:'Wet bristles. Slow strokes go thick.',pen:'Ink. Fast strokes thin out.',eraser:'Lifts whatever is beneath it.'};

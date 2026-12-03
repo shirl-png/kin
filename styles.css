@@ -84,3 +84,23 @@ button.b:active,label.b:active{transform:scale(.96)}
 .ideas>div{padding-top:16px;border-top:2px solid var(--ink)}
 .sound{box-shadow:0 18px 40px -28px rgba(0,0,0,.4)}
 .bars i{background:var(--blue);opacity:1}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.meet[hidden]{display:none}
+.theirs svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;pointer-events:none}
+.log{border:1px solid var(--line);background:var(--sheet);padding:14px;height:280px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:8px 14px;border:1px solid var(--line);font-size:1rem;line-height:1.4;border-radius:16px}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.msg.them{align-self:flex-start;background:var(--paper)}
+.msg.typing{color:var(--soft);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips .b{font-size:.85rem;text-align:left;border-radius:14px}
+.chat input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:7px 14px;border:1px solid var(--soft);border-radius:999px;background:var(--sheet);color:var(--ink)}
+.chat .btns{flex-wrap:nowrap}
+@media(max-width:760px){.meet{grid-template-columns:1fr}}
+#veil{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:rgba(5,5,8,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:opacity .6s ease}
+body.closed #veil{opacity:1}
+#eyes2{display:none;position:fixed;z-index:90;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--sheet);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+body.closed #eyes2{display:block}
+.friend{max-width:520px;margin-top:20px}
+.friend img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.eyes[aria-checked="true"]{background:var(--ink);color:var(--paper)}

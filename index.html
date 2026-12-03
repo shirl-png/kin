@@ -10,6 +10,8 @@
 </head>
 <body>
 <canvas id="trail" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<button class="b" id="eyes2" role="switch" aria-checked="false">Eyes closed. Tap to open</button>
 <main>
 <section>
   <p class="note" style="margin-top:36px">display + video record</p>
@@ -61,6 +63,46 @@
         <li>Trade sheets and talk about what was recognized.</li>
       </ol>
       <p class="note" style="margin-top:18px">The camera stays in your browser. Nothing is recorded or sent.</p>
+    </div>
+  </div>
+</section>
+
+<section id="friend">
+  <h2>Trace a friend</h2>
+  <p>Upload a selfie of a friend, with their permission, and trace their face over it. Then switch on eyes closed and trace again by feel.</p>
+  <p class="note">The photo stays in your browser. Nothing is uploaded.</p>
+  <div class="btns">
+    <label class="b" for="selfie">Choose a selfie</label>
+    <input id="selfie" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
+    <button class="b" id="fundo">Undo</button>
+    <button class="b" id="fclear">Clear my tracing</button>
+    <button class="b eyes" id="eyes" role="switch" aria-checked="false">Eyes closed: off</button>
+  </div>
+  <div class="paper friend" id="fpaper">
+    <img id="fimg" alt="Your friend's selfie" hidden>
+    <canvas id="fcv" aria-label="Trace over the selfie here"></canvas>
+    <div class="hint note" id="fhint">choose a selfie to begin</div>
+  </div>
+</section>
+
+<section id="stranger">
+  <h2>Trace a stranger</h2>
+  <p>Get matched with someone who has just drawn their own face. Trace over their sheet, then ask what it was like.</p>
+  <p class="note">Prototype: the stranger is simulated. No one is contacted and nothing is sent.</p>
+  <div class="btns"><button class="b" id="match">Find a stranger</button></div>
+  <div class="meet" id="meet" hidden>
+    <div>
+      <p class="note" id="who"></p>
+      <div class="paper theirs" id="tpaper">
+        <svg viewBox="0 0 108 140" preserveAspectRatio="xMidYMid meet" aria-label="The stranger's drawing"><path id="tpath" d=""/></svg>
+        <canvas id="tcv" aria-label="Trace over their drawing here"></canvas>
+      </div>
+      <div class="btns"><button class="b" id="tclear">Clear my tracing</button></div>
+    </div>
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="btns"><input id="msg" placeholder="Ask about their experience" aria-label="Your question"><button class="b" id="send">Ask</button></div>
     </div>
   </div>
 </section>
