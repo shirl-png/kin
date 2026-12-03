@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tracing Faces</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="trail" aria-hidden="true"></canvas>
+<main>
+<section>
+  <p class="note" style="margin-top:36px">display + video record</p>
+  <h1>Tracing<br>faces</h1>
+  <p class="lede">A group holds sheets of paper up to their own faces and draws what they feel underneath. The drawing is an act of attention.</p>
+
+  <div class="wall" aria-label="Gallery wall of four traced faces and a screen">
+    <div class="frames" id="frames"></div>
+    <div class="screen"><span class="note">sound only, no image</span></div>
+    <p class="caption note" id="cap">Tap a frame.</p>
+  </div>
+</section>
+
+<section id="try">
+  <h2>Trace a face</h2>
+  <p>Hold the paper up. Draw the features you find, by feel or by sight. There is no correct likeness.</p>
+  <div class="tracer">
+    <div>
+      <div class="btns tools" id="tools" data-t="pencil" role="group" aria-label="Drawing tool">
+        <button class="b" data-tool="pencil" aria-pressed="true">Pencil</button>
+        <button class="b" data-tool="charcoal" aria-pressed="false">Charcoal</button>
+        <button class="b" data-tool="paint" aria-pressed="false">Paint</button>
+        <button class="b" data-tool="pen" aria-pressed="false">Pen</button>
+        <button class="b" data-tool="eraser" aria-pressed="false">Eraser</button>
+        <button class="sw" data-c="#2f4fa8" aria-pressed="true" aria-label="Ultramarine"></button>
+        <button class="sw" data-c="#d4472b" aria-pressed="false" aria-label="Vermilion"></button>
+        <button class="sw" data-c="#d9a21b" aria-pressed="false" aria-label="Ochre"></button>
+        <button class="sw" data-c="#2e7d6b" aria-pressed="false" aria-label="Viridian"></button>
+      </div>
+      <p class="note tnote" id="tnote">Graphite. Light lines build into shade.</p>
+      <div class="paper" id="paper">
+        <video id="vid" playsinline muted></video>
+        <canvas id="cv" aria-label="Drawing area"></canvas>
+        <div class="hint note" id="hint">draw here with a finger or mouse</div>
+      </div>
+      <div class="btns">
+        <button class="b" id="undo">Undo</button>
+        <button class="b" id="clear">New sheet</button>
+        <button class="b" id="mir" aria-pressed="false">Mirror mode</button>
+        <button class="b" id="add">Add to the wall</button>
+        <button class="b" id="cam">Show my camera behind the paper</button>
+      </div>
+    </div>
+    <div>
+      <ol class="steps">
+        <li>Hold the paper at your face, or at a friend’s.</li>
+        <li>Find the brow, the nose, the mouth with your hand.</li>
+        <li>Draw each one without looking for approval.</li>
+        <li>Trade sheets and talk about what was recognized.</li>
+      </ol>
+      <p class="note" style="margin-top:18px">The camera stays in your browser. Nothing is recorded or sent.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions for the conversation</h2>
+  <p>Ask these while drawing. The recording keeps only the voices.</p>
+  <div class="prompt" id="prompt" aria-live="polite"></div>
+  <div class="btns"><button class="b" id="next">Another question</button></div>
+</section>
+
+<section>
+  <h2>The sound</h2>
+  <p>The video component is audio alone: the conversations, the pencil on paper. Add a recording to hear how it sits in the piece.</p>
+  <div class="sound">
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <button class="b" id="pencil" aria-pressed="false">Hear the pencil</button>
+    <label class="b" for="file">Add an audio file</label>
+    <input id="file" type="file" accept="audio/*" style="position:absolute;opacity:0;width:1px;height:1px">
+    <audio id="aud" controls hidden></audio>
+  </div>
+</section>
+
+<section>
+  <h2>Why draw each other</h2>
+  <div class="ideas">
+    <div><h3>Being recognized</h3><p>Finding someone’s face with your hand and your pencil says: I know you are there.</p></div>
+    <div><h3>Being perceived</h3><p>The person under the paper is looked at closely, without being asked to perform.</p></div>
+    <div><h3>Friendship as a way of life</h3><p>The exercise follows Foucault’s idea that friendship is a way of living, built through shared attention.</p></div>
+  </div>
+</section>
+<footer><p class="note">a participatory piece, shown as drawings and sound</p></footer>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
